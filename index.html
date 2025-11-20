@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalação do Modpack - Windows XP Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Tahoma", "Verdana", sans-serif;
+            background: #5a7ebc;
+            background-image: 
+                radial-gradient(ellipse at top, #8eadd5 0%, #5a7ebc 50%),
+                radial-gradient(ellipse at bottom, #5a7ebc 0%, #3d5a8c 100%);
+            background-blend-mode: multiply;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ece9d8;
+            border: 3px solid;
+            border-color: #0054e3 #0054e3 #003c9e #003c9e;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.4);
+            max-width: 550px;
+            width: 100%;
+        }
+
+        .title-bar {
+            background: linear-gradient(to bottom, #0997ff 0%, #0053ee 50%, #0050ee 50%, #003ab3 100%);
+            padding: 5px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .title-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .title-icon {
+            width: 16px;
+            height: 16px;
+            background: white;
+            margin-right: 5px;
+            display: inline-block;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 3px;
+        }
+
+        .window-btn {
+            width: 21px;
+            height: 21px;
+            background: linear-gradient(to bottom, #ece9d8 0%, #d4d0c8 100%);
+            border: 1px solid;
+            border-color: #fff #555 #555 #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .window-btn:hover {
+            background: linear-gradient(to bottom, #f5f4f0 0%, #ddd9cc 100%);
+        }
+
+        .window-btn:active {
+            border-color: #555 #fff #fff #555;
+        }
+
+        .window-btn.close:hover {
+            background: linear-gradient(to bottom, #ff6b6b 0%, #ee5555 100%);
+            color: white;
+        }
+
+        .content {
+            padding: 25px;
+            background: #ece9d8;
+        }
+
+        .wizard-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #9c9c9c;
+        }
+
+        .wizard-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #5a7ebc 0%, #8eadd5 100%);
+            border: 2px solid #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .wizard-title h1 {
+            font-size: 18px;
+            color: #003c9e;
+            margin-bottom: 3px;
+        }
+
+        .wizard-title p {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .question {
+            font-size: 14px;
+            color: #000;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            font-family: "Tahoma", sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #000;
+            border: 1px solid;
+            border-color: #fff #555 #555 #fff;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            background: linear-gradient(to bottom, #ece9d8 0%, #d4d0c8 100%);
+            box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+            transition: all 0.1s;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .button:before {
+            content: "▶";
+            position: absolute;
+            left: 12px;
+            color: #0054e3;
+            font-size: 10px;
+        }
+
+        .button:hover {
+            background: linear-gradient(to bottom, #f5f4f0 0%, #ddd9cc 100%);
+        }
+
+        .button:active {
+            border-color: #555 #fff #fff #555;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            padding: 3px;
+            background: white;
+            border: 2px solid;
+            border-color: #808080 #fff #fff #808080;
+        }
+
+        .progress-fill {
+            height: 18px;
+            background: linear-gradient(to right, #0054e3 0%, #0997ff 100%);
+            transition: width 0.5s;
+        }
+
+        .info-box {
+            background: #fff8dc;
+            border: 1px solid #d4d0c8;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .info-box:before {
+            content: "ℹ️ ";
+            font-weight: bold;
+        }
+
+        .discord-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(to bottom, #7289da 0%, #5b6eae 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid;
+            border-color: #8fa1e3 #4a5a8f #4a5a8f #8fa1e3;
+            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.3);
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .discord-btn:hover {
+            background: linear-gradient(to bottom, #8199e0 0%, #6978b8 100%);
+        }
+
+        .discord-btn:active {
+            border-color: #4a5a8f #8fa1e3 #8fa1e3 #4a5a8f;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            background: #d4d0c8;
+            border-top: 1px solid #808080;
+            padding: 12px;
+            text-align: center;
+            font-size: 11px;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title-bar">
+            <div class="title-left">
+                Assistente de Instalação do Modpack
+            </div>
+            <div class="window-controls">
+                <button class="window-btn" title="Minimizar">_</button>
+                <button class="window-btn" title="Maximizar">□</button>
+                <button class="window-btn close" title="Fechar">✕</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="wizard-header">
+                <div class="wizard-icon">🎮</div>
+                <div class="wizard-title">
+                    <h1>Assistente de Instalação</h1>
+                    <p>Este assistente ajudará você a instalar o modpack</p>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-fill" id="progressBar" style="width: 50%;"></div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="step active" id="step1">
+                <div class="question">Você já instalou o modpack?</div>
+
+                <button class="button" onclick="showStep2()">
+                    Não, preciso instalar
+                </button>
+                <button class="button" onclick="goToLink('https://overjoyed-coin-fda.notion.site/Server-de-Mine-af9c36efbaa847d4a4ebcd2294da6b09')">
+                    Sim, já instalei o modpack
+                </button>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step" id="step2">
+                <div class="question">Qual versão do Minecraft você possui?</div>
+
+                <button class="button" onclick="goToLink('https://overjoyed-coin-fda.notion.site/Como-instalar-MODS-ORIGINAL-aeff5b0904084be3bc240d2edee3fc4d?pvs=73')">
+                    Original
+                </button>
+                <button class="button" onclick="goToLink('https://overjoyed-coin-fda.notion.site/Como-instalar-MODS-PIRATA-2b1be5c154e4809e8e28f34dbfc9f040')">
+                    Pirata
+                </button>
+            </div>
+
+            <div style="text-align: center; margin-top: 10px; padding-top: 15px; border-top: 1px solid #d4d0c8;">
+                <a href="https://discord.gg/a68ECrMf" class="discord-btn" target="_blank">
+                    Discord
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>BucetaSoft® Windows XP</div>
+            <div style="margin-top: 3px; color: #666;">© 2001-2007 BucetaSoft Corporation. Todos os direitos reservados.</div>
+        </div>
+
+    <script>
+        function showStep2() {
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+            document.getElementById('progressBar').style.width = '100%';
+        }
+
+        function goToLink(url) {
+            window.location.href = url;
+        }
+
+        // Funcionalidade dos botões da janela (apenas para efeito visual)
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.window-btn');
+            
+            buttons[0].addEventListener('click', function() {
+                // Minimizar (efeito visual)
+                const container = document.querySelector('.container');
+                container.style.transition = 'all 0.3s';
+                container.style.transform = 'scale(0.1)';
+                container.style.opacity = '0';
+                setTimeout(() => {
+                    container.style.transform = 'scale(1)';
+                    container.style.opacity = '1';
+                }, 500);
+            });
+            
+            buttons[1].addEventListener('click', function() {
+                // Maximizar (efeito visual)
+                const container = document.querySelector('.container');
+                if (container.style.maxWidth === 'none') {
+                    container.style.maxWidth = '550px';
+                } else {
+                    container.style.maxWidth = 'none';
+                    container.style.width = '95vw';
+                }
+            });
+            
+            buttons[2].addEventListener('click', function() {
+                // Fechar (volta para o topo ou fecha aba)
+                if (confirm('Deseja realmente fechar o assistente?')) {
+                    window.close();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
